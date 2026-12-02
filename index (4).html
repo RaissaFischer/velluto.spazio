@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spazio Velluto · Raissa Fischer</title>
+<meta name="theme-color" content="#FAF9F6">
+<meta property="og:title" content="Spazio Velluto · Raissa Fischer">
+<meta property="og:description" content="Escova, corte, tratamento e repigmentação. Agende pelo WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23064B4D%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2734%27 text-anchor=%27middle%27 fill=%27%23DDEFE8%27 font-family=%27Arial%27 font-weight=%27300%27%3ESV%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Spazio Velluto — salão de beleza com atendimento personalizado por Raissa Fischer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#064B4D; --mint:#DDEFE8; --ivory:#FAF9F6; --beige:#F1EEE7; --sage:#7B8580; --graphite:#263536; --muted:#5E6A65;
+  --wine:#064B4D; --deep:#263536; --blush:#DDEFE8; --cream:#FAF9F6; --paper:#FFFFFF;
+  --gold:#7B8580; --gold-l:#DDEFE8; --ink:#263536; --soft:#5E6A65;
+  --display:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; --body:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{ scroll-behavior:smooth; scroll-padding-top:70px; }
+*,*::before,*::after{ box-sizing:inherit; }
+body{ margin:0; font-family:var(--body); color:var(--ink); background:var(--cream); -webkit-font-smoothing:antialiased; overflow-x:hidden; line-height:1.7; }
+a{ color:inherit; text-decoration:none; }
+svg{ display:block; max-width:100%; }
+h1,h2,h3{ font-family:var(--display); font-weight:400; margin:0; line-height:1.05; }
+p{ margin:0; color:var(--soft); max-width:60ch; }
+.wrap{ max-width:1200px; margin:0 auto; padding:0 28px; }
+section{ padding:128px 0; }
+:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:16px 34px; border:1px solid var(--gold); border-radius:999px; font:500 .92rem var(--body); cursor:pointer; background:transparent; color:inherit; transition:background .3s,color .3s,border-color .3s; }
+.btn-fill{ background:var(--gold); color:var(--deep); }
+.btn-fill:hover{ background:var(--gold-l); }
+.btn-line:hover{ background:var(--gold); color:var(--deep); }
+.btn-wine{ background:var(--wine); border-color:var(--wine); color:var(--paper); }
+.btn-wine:hover{ background:var(--deep); }
+.skip{ position:absolute; left:16px; top:-60px; z-index:200; background:var(--gold); color:var(--deep); padding:12px 20px; border-radius:2px; font-weight:500; }
+.skip:focus{ top:12px; }
+.wrap>*{ min-width:0; }
+input,select{ width:100%; min-width:0; min-height:44px; }
+.f-links a,.c-grid a:not(.btn){ display:inline-block; padding:10px 0; }
+.status{ grid-column:1/-1; font-size:.9rem; color:var(--wine); min-height:1.4em; margin:0; }
+.rv{ opacity:0; transition:opacity .8s ease; }
+.rv.in{ opacity:1; }
+
+/* Cabeçalho */
+header{ position:fixed; inset:0 0 auto; z-index:100; padding-top:env(safe-area-inset-top,0px); color:var(--cream); transition:background .4s,color .4s,box-shadow .4s; }
+header.solid{ background:rgba(250,249,246,.95); backdrop-filter:blur(8px); color:var(--deep); box-shadow:0 1px 0 rgba(6,75,77,.12); }
+nav{ max-width:1200px; margin:0 auto; padding:18px 28px; display:flex; align-items:center; gap:36px; }
+.logo{ font-family:var(--display); font-size:1.45rem; letter-spacing:.04em; margin-right:auto; }
+.links{ display:flex; gap:30px; list-style:none; margin:0; padding:0; font-size:.9rem; }
+.links a{ opacity:.85; transition:opacity .2s; } .links a:hover{ opacity:1; }
+.nav-cta{ padding:10px 24px; font-size:.85rem; }
+header.solid .nav-cta{ border-color:var(--wine); color:var(--wine); } header.solid .nav-cta:hover{ background:var(--wine); color:var(--paper); }
+.burger{ display:none; background:none; border:0; padding:10px 6px; min-width:44px; min-height:44px; cursor:pointer; color:inherit; }
+.burger span{ display:block; width:24px; height:1.5px; background:currentColor; margin:6px 0; }
+.mmenu{ position:fixed; inset:0; z-index:120; background:var(--deep); color:var(--cream); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; transform:translateY(-100%); transition:transform .45s ease; }
+.mmenu.open{ transform:none; }
+.mmenu a{ font-family:var(--display); font-size:2rem; }
+.mclose{ position:absolute; top:22px; right:26px; background:none; border:0; color:var(--cream); font-size:2rem; cursor:pointer; }
+
+/* Hero */
+.hero{ background:var(--deep); color:var(--cream); min-height:88svh; display:flex; flex-direction:column; justify-content:center; padding:120px 0 56px; position:relative; overflow:hidden; }
+.hero::after{ content:''; position:absolute; width:620px; height:620px; right:-180px; top:-160px; border:1px solid rgba(221,239,232,.22); border-radius:50%; }
+.hero .wrap{ width:100%; display:grid; grid-template-columns:1.15fr .85fr; gap:70px; align-items:center; position:relative; z-index:1; }
+.hero h1{ font-size:clamp(4rem,10.5vw,9rem); letter-spacing:-.03em; line-height:.88; }
+.hero h1 span{ display:block; }
+.hero h1 span+span{ padding-left:.55em; font-style:italic; color:var(--gold-l); }
+.hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+@keyframes rise{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:none; } }
+.hero h1 span,.hero-actions{ animation:rise 1s cubic-bezier(.2,.7,.2,1) both; }
+.hero h1 span+span{ animation-delay:.25s; } .hero-actions{ animation-delay:.5s; }
+
+/* Faixa de atendimento */
+.band{ background:var(--gold-l); color:var(--deep); padding:0; }
+.band .wrap{ display:grid; grid-template-columns:1.1fr 1fr 1fr; }
+.band-i{ padding:38px 28px; border-left:1px solid rgba(6,75,77,.25); }
+.band-i:first-child{ border-left:0; padding-left:0; }
+.band h2{ font-size:1.15rem; font-family:var(--body); font-weight:600; margin-bottom:8px; }
+.band .big{ font-family:var(--display); font-size:2rem; line-height:1.15; color:var(--deep); }
+.band p{ color:var(--deep); font-size:.95rem; }
+
+/* Serviços: carta de preços */
+.servicos .wrap{ display:grid; grid-template-columns:.7fr 1.3fr; gap:80px; align-items:start; }
+.sticky{ position:sticky; top:110px; }
+.servicos h2,.gal h2,.ag h2,.contato h2{ font-size:clamp(2.6rem,5vw,4.2rem); letter-spacing:-.02em; margin-bottom:20px; }
+.menu-row{ display:grid; grid-template-columns:1fr auto; gap:6px 24px; padding:30px 0; border-bottom:1px solid rgba(6,75,77,.22); transition:padding-left .3s; }
+.menu-row:first-child{ border-top:1px solid rgba(6,75,77,.22); }
+.menu-row:hover{ padding-left:14px; }
+.menu-row h4{ font-size:1.9rem; color:var(--wine); }
+.price{ font-family:var(--display); font-size:1.9rem; color:var(--deep); text-align:right; white-space:nowrap; }
+.menu-row p{ font-size:.95rem; grid-column:1; }
+.menu-row .go{ grid-column:2; grid-row:2; align-self:end; justify-self:end; display:inline-flex; align-items:center; min-height:44px; padding:0 24px; font-size:.88rem; font-weight:500; color:var(--wine); border:1px solid var(--wine); border-radius:999px; transition:background .25s,color .25s; }
+.menu-row .go:hover{ background:var(--wine); color:var(--paper); }
+.aval{ display:inline-block; padding:8px 18px; border:1px solid var(--gold); background:var(--blush); font-family:var(--display); font-style:italic; font-size:1.2rem; color:var(--wine); white-space:normal; }
+
+
+/* Galeria: colagem */
+
+
+/* Agendamento */
+.ag .wrap{ display:grid; grid-template-columns:.8fr 1.2fr; gap:70px; align-items:start; }
+.side{ border-left:2px solid var(--gold); padding:4px 0 4px 24px; margin-top:34px; }
+.side h3{ font-size:1.5rem; color:var(--wine); margin-bottom:8px; } .side p{ margin-bottom:20px; font-size:.95rem; }
+form{ display:grid; grid-template-columns:1fr 1fr; gap:22px; background:var(--paper); padding:44px; border:1px solid rgba(82,102,101,.5); }
+.f{ display:flex; flex-direction:column; gap:7px; } .f.full{ grid-column:1/-1; }
+label{ font-size:.82rem; color:var(--wine); font-weight:500; }
+input,select{ font:400 .98rem var(--body); padding:12px 2px; border:0; border-bottom:1px solid rgba(6,75,77,.4); background:transparent; color:var(--ink); border-radius:0; outline:none; transition:border-color .25s; }
+input:focus,select:focus{ border-bottom-color:var(--gold); }
+.send{ grid-column:1/-1; margin-top:8px; width:100%; padding:19px; font-size:1.02rem; }
+
+/* Contato */
+.contato{ background:var(--wine); color:var(--cream); }
+.contato h2{ color:var(--cream); }
+.c-grid{ display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:50px; margin-top:50px; }
+.c-grid h4{ font:500 .85rem var(--body); color:var(--gold-l); margin:0 0 10px; }
+.c-grid p,.c-grid a{ color:rgba(250,249,246,.9); font-size:1.02rem; } .c-grid a:hover{ color:var(--gold-l); }
+.c-grid .addr{ font-family:var(--display); font-size:2rem; line-height:1.2; color:var(--cream); }
+footer{ background:var(--deep); color:var(--cream); padding:50px 0 34px; }
+.f-in{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+.f-logo{ font-family:var(--display); font-size:1.5rem; letter-spacing:.04em; }
+.f-links{ display:flex; gap:26px; list-style:none; margin:0; padding:0; font-size:.9rem; } .f-links a{ opacity:.75; } .f-links a:hover{ opacity:1; }
+.copy{ text-align:center; margin-top:30px; font-size:.78rem; color:rgba(250,249,246,.45); max-width:none; }
+
+/* Botões flutuantes */
+.fb{ position:fixed; right:22px; z-index:90; width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 22px rgba(0,0,0,.25); transition:transform .3s,box-shadow .3s; }
+.fb:hover{ transform:scale(1.08) rotate(-4deg); box-shadow:0 10px 26px rgba(0,0,0,.3); }
+.fb svg{ width:25px; height:25px; }
+.fb-wa{ background:#064B4D; bottom:calc(22px + env(safe-area-inset-bottom,0px)); }
+.fb-ig{ background:linear-gradient(135deg,var(--gold),var(--wine) 55%,var(--deep)); bottom:calc(90px + env(safe-area-inset-bottom,0px)); }
+.fb-map{ width:auto; height:56px; padding:0 22px 0 18px; border-radius:30px; gap:10px; background:var(--cream); color:var(--deep); border:1px solid var(--gold); font:500 .88rem var(--body); white-space:nowrap; bottom:calc(158px + env(safe-area-inset-bottom,0px)); }
+.fb-map svg{ width:20px; height:20px; color:var(--wine); flex-shrink:0; }
+
+@media (max-width:980px){
+  .links,.nav-cta{ display:none; } .burger{ display:block; }
+  .hero .wrap,.servicos .wrap,.ag .wrap{ grid-template-columns:1fr; gap:48px; }
+  .sticky{ position:static; }
+  .band .wrap{ grid-template-columns:1fr; } .band-i,.band-i:first-child{ border-left:0; border-top:1px solid rgba(6,75,77,.25); padding:26px 0; } .band-i:first-child{ border-top:0; }
+  .c-grid{ grid-template-columns:1fr 1fr; } .c-grid>div:first-child{ grid-column:1/-1; }
+}
+@media (max-width:640px){
+  section{ padding:84px 0; } .wrap{ padding:0 22px; }
+  .hero{ padding-top:104px; } .hero-actions .btn{ width:100%; }
+  .menu-row{ grid-template-columns:1fr; } .price{ text-align:left; } .menu-row .go{ grid-column:1; grid-row:auto; justify-self:start; margin-top:14px; }
+  form{ grid-template-columns:1fr; padding:28px 22px; }
+  .c-grid{ grid-template-columns:1fr; }
+  .f-in{ flex-direction:column; text-align:center; }
+  .fb{ width:50px; height:50px; right:16px; } .fb svg{ width:22px; height:22px; }
+  .fb-wa{ bottom:calc(16px + env(safe-area-inset-bottom,0px)); } .fb-ig{ bottom:calc(76px + env(safe-area-inset-bottom,0px)); }
+  .fb-map{ width:auto; height:46px; padding:0 16px 0 13px; font-size:.8rem; bottom:calc(136px + env(safe-area-inset-bottom,0px)); } .fb-map svg{ width:18px; height:18px; }
+}
+/* ===== Identidade clara: branco quente, bege, verde-água, petróleo ===== */
+:focus-visible,.hero :focus-visible,.contato :focus-visible,header:not(.solid) :focus-visible,.mmenu :focus-visible{ outline-color:var(--teal); }
+footer :focus-visible{ outline-color:var(--mint); }
+.skip{ background:var(--teal); color:#fff; }
+header{ color:var(--graphite); }
+header.solid{ background:rgba(250,249,246,.94); box-shadow:0 1px 0 rgba(38,53,54,.1); }
+.btn{ border-color:var(--teal); }
+.btn-fill,.btn-wine,.nav-cta,header.solid .nav-cta{ background:var(--teal); color:#fff; border-color:var(--teal); }
+.btn-fill:hover,.btn-wine:hover,.nav-cta:hover,header.solid .nav-cta:hover{ background:var(--graphite); border-color:var(--graphite); color:#fff; }
+.btn-line,.contato .btn-line{ background:transparent; border-color:var(--teal); color:var(--teal); }
+.btn-line:hover,.contato .btn-line:hover{ background:var(--teal); color:#fff; border-color:var(--teal); }
+.menu-row .go:hover{ color:#fff; }
+.mmenu{ background:var(--ivory); color:var(--graphite); }
+.mclose{ color:var(--graphite); }
+.hero{ background:var(--ivory); color:var(--graphite); }
+.hero::after{ border-color:rgba(6,75,77,.14); }
+.hero h1 span+span{ color:var(--teal); }
+.band{ background:var(--mint); }
+.servicos{ background:var(--ivory); }
+.menu-row,.menu-row:first-child{ border-color:rgba(6,75,77,.18); }
+.aval{ background:var(--mint); border-color:var(--teal); color:var(--teal); }
+.gal{ background:var(--ivory); }
+.ag{ background:var(--beige); }
+form{ background:#fff; border-color:rgba(6,75,77,.2); }
+.side{ border-left-color:var(--teal); }
+.contato{ background:var(--ivory); color:var(--graphite); }
+.contato h2{ color:var(--graphite); }
+.c-grid h4{ color:var(--teal); }
+.c-grid p,.c-grid a{ color:var(--graphite); }
+.c-grid a:not(.btn):hover{ color:var(--teal); }
+.c-grid .addr{ color:var(--graphite); }
+footer{ background:var(--teal); color:var(--ivory); }
+.f-links a{ color:var(--ivory); }
+.copy{ color:rgba(250,249,246,.65); }
+.fb{ border:1px solid rgba(6,75,77,.25); box-shadow:0 8px 22px rgba(38,53,54,.18); }
+.fb:hover{ box-shadow:0 10px 26px rgba(38,53,54,.26); }
+.fb-wa{ background:var(--teal); border-color:var(--teal); }
+.fb-ig{ background:#fff; border-color:var(--teal); }
+.fb-map{ background:#fff; color:var(--teal); border-color:var(--teal); }
+.fb-map svg{ color:var(--teal); }
+/* ===== Serviços: lista ampliada e destaque Tratamento de Luxo ===== */
+.price.range{ font-size:1.6rem; }
+.servicos .menu-row.luxo{ position:relative; margin:34px 0 26px; padding:40px 36px 34px; background:linear-gradient(160deg,#F1F8F4,var(--mint)); border:1.5px solid var(--teal); border-radius:3px; box-shadow:0 14px 30px rgba(6,75,77,.08); }
+.servicos .menu-row.luxo::before{ content:''; position:absolute; inset:6px; border:1px solid rgba(6,75,77,.22); border-radius:2px; pointer-events:none; }
+.servicos .menu-row.luxo:hover{ padding-left:36px; }
+.menu-row.luxo h4{ font-size:2.5rem; }
+.menu-row.luxo .price{ grid-row:1 / 3; align-self:center; font-size:3.2rem; color:var(--teal); }
+.menu-row.luxo .go{ grid-column:1; grid-row:2; justify-self:start; margin-top:14px; background:var(--teal); color:#fff; padding:0 32px; }
+.menu-row.luxo .go:hover{ background:var(--graphite); border-color:var(--graphite); color:#fff; }
+@media (max-width:640px){
+  .price.range{ white-space:normal; font-size:1.5rem; }
+  .servicos .menu-row.luxo{ padding:38px 22px 28px; margin:30px 0 22px; }
+  .servicos .menu-row.luxo:hover{ padding-left:22px; }
+  .menu-row.luxo h4{ font-size:2.1rem; }
+  .menu-row.luxo .price{ grid-row:auto; font-size:2.6rem; }
+  .menu-row.luxo .go{ grid-row:auto; }
+}
+/* ===== Serviços agrupados e detalhe do Luxo ===== */
+.menu-row h4{ font-family:var(--display); font-weight:400; margin:0; line-height:1.05; }
+.grupo{ margin-top:56px; } .grupo:first-child{ margin-top:0; }
+.grupo-t{ display:flex; align-items:center; gap:18px; margin:0 0 6px; font:italic 400 1.4rem var(--display); color:var(--teal); }
+.grupo-t::after{ content:''; flex:1; height:1px; background:rgba(6,75,77,.25); }
+.spark{ position:absolute; fill:var(--teal); pointer-events:none; }
+.spark-a{ width:20px; height:20px; top:22px; right:30px; opacity:.85; }
+.spark-b{ width:10px; height:10px; top:46px; right:58px; opacity:.55; }
+@media (max-width:640px){
+  .grupo{ margin-top:44px; }
+  .spark-a{ top:16px; right:20px; } .spark-b{ display:none; }
+}
+/* ===== Tipografia: Inter ===== */
+html{ -webkit-text-size-adjust:100%; }
+body{ font-size:1rem; line-height:1.7; }
+h1,h2,h3,h4{ font-weight:300; letter-spacing:-.02em; }
+.logo,.f-logo{ font-weight:500; letter-spacing:.01em; }
+.hero{ padding-bottom:90px; }
+.status:empty{ display:none; }
+/* ===== Galeria: fotos e vídeos identificados ===== */
+.ag .side{ grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-top:8px; padding:32px 0 0; border-left:0; border-top:1px solid rgba(6,75,77,.2); }
+.ag .side p{ margin:6px 0 0; }
+@media (max-width:640px){ .ag .side{ flex-direction:column; align-items:stretch; } }
+.hero h1{ font-size:clamp(3.2rem,8vw,6.6rem); font-weight:300; letter-spacing:-.04em; line-height:.98; }
+.hero h1 span+span{ font-style:normal; font-weight:300; }
+.servicos h2,.gal h2,.ag h2,.contato h2,.horario-card h2{ font-size:clamp(2.2rem,4.2vw,3.4rem); font-weight:300; letter-spacing:-.025em; line-height:1.1; }
+.band .big{ font-size:1.65rem; font-weight:400; letter-spacing:-.015em; line-height:1.25; }
+.grupo-t{ font:500 .95rem var(--body); font-style:normal; letter-spacing:.01em; margin:0 0 4px; }
+.menu-row h4{ font-size:1.5rem; font-weight:400; letter-spacing:-.015em; line-height:1.2; }
+.menu-row .price{ font-size:1.4rem; font-weight:500; letter-spacing:-.01em; }
+.price.range{ font-size:1.2rem; }
+.servicos .menu-row.luxo{ padding-top:36px; margin-top:30px; }
+.servicos .menu-row.luxo h4{ font-size:2.3rem; font-weight:300; letter-spacing:-.03em; color:var(--teal); }
+.servicos .menu-row.luxo .price{ font-size:2.6rem; font-weight:500; letter-spacing:-.03em; color:var(--teal); }
+.c-grid .addr{ font-size:1.6rem; font-weight:400; line-height:1.3; letter-spacing:-.015em; }
+.side h3{ font-size:1.3rem; font-weight:500; }
+.mmenu a{ font-size:1.7rem; font-weight:300; }
+label{ font-size:.88rem; }
+input,select{ font-size:1rem; }
+.btn{ font-size:.95rem; letter-spacing:0; }
+@media (max-width:640px){
+  .servicos .menu-row.luxo h4{ font-size:1.85rem; }
+  .servicos .menu-row.luxo .price{ font-size:2.4rem; }
+  .menu-row h4{ font-size:1.35rem; }
+}
+/* ===== Início: nome em tipografia refinada ===== */
+.hero .wrap{ grid-template-columns:1fr; }
+.hero h1{ font-family:'Cormorant Garamond','Playfair Display',Georgia,'Times New Roman',serif; font-size:clamp(4rem,10.5vw,8.6rem); font-weight:400; letter-spacing:.005em; line-height:.9; }
+.hero h1 span+span{ font-style:italic; font-weight:400; padding-left:.7em; }
+.hero-actions{ margin-top:48px; }
+@media (max-width:640px){ .hero h1{ font-size:clamp(3.6rem,17vw,5rem); } }
+/* ===== Fotos e vídeos dentro dos serviços ===== */
+.gal{ background:var(--ivory); }
+.gal .wrap{ display:grid; grid-template-columns:.7fr 1.3fr; gap:80px; align-items:start; }
+.final-foto{ margin:0; }
+.thumbs{ display:flex; flex-direction:column; gap:8px; align-self:center; }
+.thumb{ display:block; width:140px; aspect-ratio:1 / 1; border-radius:10px; overflow:hidden; background:var(--beige); touch-action:pan-y; box-shadow:0 8px 22px rgba(38,53,54,.16); }
+.thumb img,.thumb video{ display:block; width:100%; height:100%; object-fit:cover; transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+.thumb.final{ width:100%; max-width:440px; aspect-ratio:3 / 4; }
+@media (hover:hover) and (pointer:fine){ .thumb.zoom:hover img{ transform:scale(1.15); } }
+@media (min-width:641px){
+  .menu-row{ grid-template-columns:minmax(0,1fr) auto 140px; }
+  .thumbs{ grid-column:3; grid-row:1 / span 2; }
+  .servicos .menu-row.luxo{ grid-template-columns:minmax(0,1fr) auto; }
+}
+@media (max-width:980px){ .gal .wrap{ grid-template-columns:1fr; gap:36px; } }
+@media (max-width:640px){
+  .menu-row.has-thumb{ grid-template-columns:minmax(0,1fr) 108px; column-gap:16px; }
+  .menu-row.has-thumb > :not(.thumbs){ grid-column:1; }
+  .menu-row.has-thumb .thumbs{ grid-column:2; grid-row:1 / span 4; align-self:start; margin-top:4px; }
+  .thumb{ width:108px; }
+  .thumb.final{ width:100%; max-width:360px; }
+}
+/* ampliação por pinça (celular) */
+.pz-ov{ position:fixed; inset:0; z-index:300; pointer-events:none; background:rgba(38,53,54,0); }
+.pz-img{ position:absolute; max-width:none; object-fit:cover; border-radius:8px; will-change:transform; box-shadow:0 14px 44px rgba(38,53,54,.35); }
+.pz-hide img{ visibility:hidden; }
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *{ animation-duration:.01ms !important; transition-duration:.01ms !important; } .rv{ opacity:1; } }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header id="hd">
+  <nav aria-label="Principal">
+    <a href="#inicio" class="logo">Spazio Velluto</a>
+    <ul class="links">
+      <li><a href="#atendimento">Horário</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a href="#agendamento" class="btn btn-line nav-cta">Agendar horário</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span></button>
+  </nav>
+</header>
+<div class="mmenu" id="mmenu">
+  <button class="mclose" id="mclose" aria-label="Fechar menu">&times;</button>
+  <a href="#atendimento">Horário</a><a href="#servicos">Serviços</a><a href="#galeria">Galeria</a><a href="#agendamento">Agendar</a><a href="#contato">Contato</a>
+</div>
+
+<main id="conteudo">
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1><span>Spazio</span><span>Velluto</span></h1>
+      <div class="hero-actions">
+        <a href="#agendamento" class="btn btn-fill">Agendar horário</a>
+        <a href="#servicos" class="btn btn-line">Conheça nosso trabalho</a>
+      </div>
+    </div>
+  </div> 
+</section>
+
+<section class="band" id="atendimento">
+  <div class="wrap">
+    <div class="band-i"><h2>Horário de atendimento</h2><div class="big">Segunda a Sexta<br>08h às 20h</div></div>
+    <div class="band-i"><h2>Onde estamos</h2><p>Rua Conde de Passé, 47<br>Fortaleza, Blumenau - SC</p></div>
+    <div class="band-i"><h2>WhatsApp</h2><p>+55 47 98420-3311</p></div>
+  </div>
+</section>
+
+<section class="servicos" id="servicos">
+  <div class="wrap">
+    <div class="sticky rv">
+      <h2>Serviços</h2>
+      <p>Conheça os serviços do Spazio Velluto e agende direto pelo WhatsApp.</p>
+    </div>
+    <div class="rv">
+      <div class="grupo">
+        <h3 class="grupo-t">Escova e corte</h3>
+        <div class="menu-row has-thumb">
+          <h4>Escova</h4><div class="price">R$ 60</div>
+          <p>Lisa ou modelada, com acabamento cuidadoso para valorizar o seu cabelo.</p>
+          <a href="#agendamento" class="go btn-agendar" data-service="Escova">Agendar</a>
+          <div class="thumbs"><span class="thumb zoom"><img src="foto%203.jpeg" width="1200" height="1600" alt="Trabalho de cabelo: Escova normal" loading="lazy" decoding="async"></span></div>
+        </div>
+        <div class="menu-row has-thumb">
+          <h4>Corte</h4><div class="price">R$ 80</div>
+          <a href="#agendamento" class="go btn-agendar" data-service="Corte">Agendar</a>
+          <div class="thumbs"><span class="thumb zoom"><img src="foto%201.jpeg" width="1200" height="1600" alt="Trabalho de cabelo: Corte" loading="lazy" decoding="async"></span></div>
+        </div>
+        <div class="menu-row has-thumb">
+          <h4>Escova modelada</h4><div class="price">R$ 80</div>
+          <a href="#agendamento" class="go btn-agendar" data-service="Escova modelada">Agendar</a>
+          <div class="thumbs"><span class="thumb"><video autoplay muted loop playsinline preload="auto" aria-label="Vídeo: Escova modelada"><source src="v%C3%ADdeo%201.mp4#t=0.001" type="video/mp4"><source src="vi%CC%81deo%201.mp4#t=0.001" type="video/mp4"><source src="video%201.mp4#t=0.001" type="video/mp4">Seu navegador não reproduz este vídeo.</video></span></div>
+        </div>
+      </div>
+      <div class="grupo">
+        <h3 class="grupo-t">Tratamentos capilares</h3>
+        <div class="menu-row has-thumb">
+          <h4>Tratamento</h4><div class="price">R$ 120</div>
+          <a href="#agendamento" class="go btn-agendar" data-service="Tratamento">Agendar</a>
+          <div class="thumbs"><span class="thumb"><video autoplay muted loop playsinline preload="auto" aria-label="Vídeo: Tratamento"><source src="v%C3%ADdeo%204.mp4#t=0.001" type="video/mp4"><source src="vi%CC%81deo%204.mp4#t=0.001" type="video/mp4"><source src="video%204.mp4#t=0.001" type="video/mp4">Seu navegador não reproduz este vídeo.</video></span></div>
+        </div>
+        <div class="menu-row luxo">
+          <svg class="spark spark-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 6 4 9.4 10 10-6 .6-9.4 4-10 10-.6-6-4-9.4-10-10 6-.6 9.4-4 10-10z"/></svg><svg class="spark spark-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 6 4 9.4 10 10-6 .6-9.4 4-10 10-.6-6-4-9.4-10-10 6-.6 9.4-4 10-10z"/></svg>
+          <h4>Tratamento de Luxo</h4><div class="price">R$ 160</div>
+          <a href="#agendamento" class="go btn-agendar" data-service="Tratamento de Luxo">Agendar</a>
+        </div>
+        <div class="menu-row">
+          <h4>Repigmentação do Moreno Iluminado</h4><div class="price">R$ 150</div>
+          <p>Revitalização da cor para devolver profundidade, brilho e harmonia ao moreno iluminado.</p>
+          <a href="#agendamento" class="go btn-agendar" data-service="Repigmentação do Moreno Iluminado">Agendar</a>
+        </div>
+      </div>
+      <div class="grupo">
+        <h3 class="grupo-t">Progressiva e Botox</h3>
+        <div class="menu-row has-thumb">
+          <h4>Progressiva</h4><div class="price range">R$ 250 a R$ 430</div>
+          <a href="#agendamento" class="go btn-agendar" data-service="Progressiva">Agendar</a>
+          <div class="thumbs"><span class="thumb"><video autoplay muted loop playsinline preload="auto" aria-label="Vídeo: Progressiva"><source src="v%C3%ADdeo%202.mp4#t=0.001" type="video/mp4"><source src="vi%CC%81deo%202.mp4#t=0.001" type="video/mp4"><source src="video%202.mp4#t=0.001" type="video/mp4">Seu navegador não reproduz este vídeo.</video></span><span class="thumb"><video autoplay muted loop playsinline preload="auto" aria-label="Vídeo: Progressiva"><source src="v%C3%ADdeo%203.mp4#t=0.001" type="video/mp4"><source src="vi%CC%81deo%203.mp4#t=0.001" type="video/mp4"><source src="video%203.mp4#t=0.001" type="video/mp4">Seu navegador não reproduz este vídeo.</video></span></div>
+        </div>
+        <div class="menu-row has-thumb">
+          <h4>Botox</h4><div class="price range">R$ 200 a R$ 380</div>
+          <a href="#agendamento" class="go btn-agendar" data-service="Botox">Agendar</a>
+          <div class="thumbs"><span class="thumb zoom"><img src="foto%204.jpeg" width="1200" height="1600" alt="Trabalho de cabelo: Botox" loading="lazy" decoding="async"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gal" id="galeria">
+  <div class="wrap">
+    <h2>Antes e depois</h2>
+    <figure class="final-foto"><span class="thumb zoom final"><img src="foto%202.jpeg" width="1200" height="1600" alt="Trabalho de cabelo: Antes e depois" loading="lazy" decoding="async"></span></figure>
+  </div>
+</section>
+<section class="ag" id="agendamento">
+  <div class="wrap">
+    <div>
+      <h2>Agende seu horário</h2>
+      <p>Preencha os dados e envie sua solicitação direto pelo WhatsApp.</p>
+    </div>
+    <form id="bookingForm">
+      <div class="f full"><label for="nome">Nome</label><input type="text" id="nome" placeholder="Seu nome" autocomplete="name" required></div>
+      <div class="f full"><label for="servico">Serviço desejado</label>
+        <select id="servico"><option>Escova</option><option>Corte</option><option>Escova modelada</option><option>Tratamento</option><option>Tratamento de Luxo</option><option>Repigmentação do Moreno Iluminado</option><option>Progressiva</option><option>Botox</option></select></div>
+      <div class="f"><label for="data">Data desejada</label><input type="date" id="data"></div>
+      <div class="f"><label for="horarioDesejado">Horário desejado</label><input type="time" id="horarioDesejado" min="08:00" max="20:00"></div>
+      <div class="f full"><label for="obs">Observação</label><input type="text" id="obs" placeholder="Alguma observação? (opcional)"></div>
+      <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn btn-wine send">Agendar pelo WhatsApp</button>
+    </form>
+    <div class="side">
+      <div><h3>Prefere falar direto?</h3><p>Chame a Raissa no WhatsApp para combinar o melhor horário.</p></div>
+      <a href="https://wa.me/5547984203311" id="waDirectBtn" class="btn btn-wine">Chamar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="wrap">
+    <h2>Venha nos visitar</h2>
+    <div class="c-grid">
+      <div><h4>Endereço</h4><p class="addr">Rua Conde de Passé, 47<br>Fortaleza, Blumenau - SC</p>
+        <p style="margin-top:14px">Segunda a Sexta, 08h às 20h</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Rua%20Conde%20de%20Pass%C3%A9%2C%2047%2C%20Fortaleza%2C%20Blumenau%20-%20SC" target="_blank" rel="noopener" class="btn btn-line" style="margin-top:22px">Como chegar</a></div>
+      <div><h4>WhatsApp</h4><p><a href="https://wa.me/5547984203311" id="waContactLink">+55 47 98420-3311</a></p></div>
+      <div><h4>Instagram</h4><p><a href="https://www.instagram.com/spazio.velluto/" target="_blank" rel="noopener">@spazio.velluto</a></p><p style="margin-top:14px">Raissa Fischer</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-in">
+      <div class="f-logo">Spazio Velluto</div>
+      <ul class="f-links">
+        <li><a href="https://www.instagram.com/spazio.velluto/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://wa.me/5547984203311" id="waFooterLink">WhatsApp</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+    <p class="copy">© <span id="year"></span> Spazio Velluto — Raissa Fischer. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<a href="https://www.google.com/maps/search/?api=1&query=Rua%20Conde%20de%20Pass%C3%A9%2C%2047%2C%20Fortaleza%2C%20Blumenau%20-%20SC" target="_blank" rel="noopener" id="mapFloat" class="fb fb-map" aria-label="Como me encontrar no Google Maps">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Como me encontrar
+</a>
+<a href="https://www.instagram.com/spazio.velluto/" target="_blank" rel="noopener" id="igFloat" class="fb fb-ig" aria-label="Abrir Instagram do Spazio Velluto">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#064B4D" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1"/></svg>
+</a>
+<a href="https://wa.me/5547984203311?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20conhecer%20o%20seu%20trabalho" id="waFloat" class="fb fb-wa" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.5 2 2 6.4 2 11.9c0 2.1.6 4 1.7 5.7L2 22l4.6-1.6c1.6.9 3.4 1.4 5.4 1.4 5.5 0 10-4.4 10-9.9S17.5 2 12 2zm5.9 14c-.3.7-1.5 1.4-2.1 1.5-.6.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.6-5.6-4.9-.2-.3-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.3.7.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.5-.5.6-.2.2-.4.4-.2.7.3.5 1.1 1.7 2.3 2.8 1.6 1.4 2.9 1.8 3.4 2 .4.2.7.2.9-.1.3-.3.9-1 1.1-1.4.2-.3.4-.3.7-.2.3.1 1.8.8 2.1 1 .3.1.5.2.6.3.1.2.1.9-.2 1.6z"/></svg>
+</a>
+
+<script>
+  // Número real do Spazio Velluto: +55 47 98420-3311 (DDI + DDD, apenas números).
+  const WHATSAPP_NUMBER = "5547984203311";
+  const wa = m => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(m)}`;
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const hd = document.getElementById('hd');
+  const onScroll = () => hd.classList.toggle('solid', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll); onScroll();
+
+  const mm = document.getElementById('mmenu');
+  const bg = document.getElementById('burger');
+  bg.addEventListener('click', () => { mm.classList.add('open'); bg.setAttribute('aria-expanded','true'); });
+  document.getElementById('mclose').addEventListener('click', () => { mm.classList.remove('open'); bg.setAttribute('aria-expanded','false'); });
+  mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mm.classList.remove('open'); bg.setAttribute('aria-expanded','false'); }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  const generic = "Olá! Vim pelo site do Spazio Velluto e gostaria de agendar um horário. Gostaria de saber mais sobre os serviços disponíveis.";
+  ['waContactLink','waFooterLink'].forEach(id => { const el = document.getElementById(id); if (el) el.href = wa(generic); });
+  document.getElementById('waFloat').href = wa("Olá, tudo bem? Gostaria de conhecer o seu trabalho");
+  document.getElementById('waDirectBtn').href = wa("Olá, tudo bem? Gostaria de conhecer o seu trabalho.");
+  // "Agendar" dos serviços: rola até o formulário e já escolhe o serviço
+  document.querySelectorAll('.btn-agendar').forEach(b => {
+    b.addEventListener('click', () => { const sel = document.getElementById('servico'); if (sel) sel.value = b.dataset.service; });
+  });
+
+  // Horário desejado: somente entre 08:00 e 20:00 (inclusive)
+  const hora = document.getElementById('horarioDesejado');
+  const horaOk = v => !v || (v >= '08:00' && v <= '20:00');
+  const checaHora = () => hora.setCustomValidity(horaOk(hora.value) ? '' : 'Escolha um horário entre 08:00 e 20:00.');
+  hora.addEventListener('input', checaHora); hora.addEventListener('change', checaHora);
+
+  document.getElementById('bookingForm').addEventListener('submit', e => {
+    e.preventDefault();
+    checaHora();
+    if (!horaOk(hora.value)) { hora.reportValidity(); return; }
+    const v = id => document.getElementById(id).value.trim();
+    let msg = "Olá! Vim pelo site do Spazio Velluto e gostaria de agendar um horário.\n\n";
+    msg += `Nome: ${v('nome')}\n`;
+    msg += `Serviço: ${v('servico')}\n`;
+    if (v('data')) msg += `Data desejada: ${v('data')}\n`;
+    if (v('horarioDesejado')) msg += `Horário desejado: ${v('horarioDesejado')}\n`;
+    if (v('obs')) msg += `Observação: ${v('obs')}\n`;
+    msg += "\nObrigada!";
+    document.getElementById('formStatus').textContent = 'Abrindo o WhatsApp com os seus dados. Se não abrir, toque em “Chamar no WhatsApp”.';
+    window.open(wa(msg), '_blank', 'noopener');
+  });
+
+  // Vídeos: tocam sozinhos (sem som, em loop) e pausam fora da tela
+  const videos = [...document.querySelectorAll('.thumb video')];
+  const visivel = new WeakMap();
+  const tocar = v => { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  videos.forEach(v => {
+    v.muted = true; v.loop = true; v.playsInline = true;
+    ['loadeddata','canplay'].forEach(ev => v.addEventListener(ev, () => { if (visivel.get(v)) tocar(v); }));
+  });
+  if ('IntersectionObserver' in window) {
+    const ioV = new IntersectionObserver(es => es.forEach(e => {
+      visivel.set(e.target, e.isIntersecting);
+      if (e.isIntersecting) tocar(e.target); else e.target.pause();
+    }), { threshold: .25 });
+    videos.forEach(v => ioV.observe(v));
+  } else { videos.forEach(v => { visivel.set(v, true); tocar(v); }); }
+  // se o aparelho bloquear o autoplay (ex.: economia de bateria no iPhone), tenta de novo no primeiro toque
+  const retomar = () => videos.forEach(v => { if (visivel.get(v) && v.paused) tocar(v); });
+  ['touchstart','pointerdown','keydown'].forEach(ev => window.addEventListener(ev, retomar, { passive:true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) retomar(); });
+
+  // Fotos: zoom por pinça no celular (a foto cresce sobre a página e volta ao soltar)
+  document.querySelectorAll('.thumb.zoom').forEach(el => {
+    const img = el.querySelector('img'); const pts = new Map(); let ov = null, clone = null, st = null;
+    const mid = () => { const a = [...pts.values()]; return { x:(a[0].x+a[1].x)/2, y:(a[0].y+a[1].y)/2, d:Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y) }; };
+    const begin = () => {
+      const r = el.getBoundingClientRect(), m = mid(); st = { m, r };
+      ov = document.createElement('div'); ov.className = 'pz-ov';
+      clone = img.cloneNode(); clone.removeAttribute('loading'); clone.className = 'pz-img';
+      Object.assign(clone.style, { left:r.left+'px', top:r.top+'px', width:r.width+'px', height:r.height+'px', transformOrigin:(m.x-r.left)+'px '+(m.y-r.top)+'px' });
+      ov.appendChild(clone); document.body.appendChild(ov); el.classList.add('pz-hide');
+    };
+    const update = () => {
+      const m = mid(), max = Math.min(6, (innerWidth - 24) / st.r.width), k = Math.max(1, Math.min(max, m.d / st.m.d));
+      clone.style.transition = 'none'; clone.style.transform = 'translate('+(m.x-st.m.x)+'px,'+(m.y-st.m.y)+'px) scale('+k+')';
+      ov.style.background = 'rgba(38,53,54,'+Math.min(.55,(k-1)*.2)+')';
+    };
+    const end = () => {
+      const o = ov, c = clone; ov = clone = null;
+      o.style.transition = 'background .25s'; o.style.background = 'rgba(38,53,54,0)';
+      c.style.transition = 'transform .25s ease'; c.style.transform = 'none';
+      setTimeout(() => { o.remove(); el.classList.remove('pz-hide'); }, 270);
+    };
+    el.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; pts.set(e.pointerId, { x:e.clientX, y:e.clientY }); if (pts.size === 2 && !ov) begin(); });
+    el.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x:e.clientX, y:e.clientY }); if (ov && pts.size >= 2) update(); });
+    const up = e => { if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if (ov && pts.size < 2) end(); };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    el.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive:false });
+  });
+</script>
+</body>
+</html>
